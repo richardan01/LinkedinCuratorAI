@@ -5,11 +5,12 @@ from backend.gemini_config import model  # ✅ Your Gemini model instance
 
 # Logger setup
 logger = logging.getLogger("TaggerAgent")
-logger.setLevel(logging.INFO)
-handler = logging.StreamHandler()
-formatter = logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s")
-handler.setFormatter(formatter)
-logger.addHandler(handler)
+if not logger.handlers:  # Prevent duplicate handlers
+    logger.setLevel(logging.INFO)
+    handler = logging.StreamHandler()
+    formatter = logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s")
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
 
 
 class TaggerAgent(LlmAgent):
@@ -36,4 +37,3 @@ Output (5 tags):"""
 
 # Exported instance
 tagger_agent = TaggerAgent()
-

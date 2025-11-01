@@ -5,11 +5,12 @@ from backend.gemini_config import model  # Gemini Pro model instance
 
 # Logger setup
 logger = logging.getLogger("CommentAgent")
-logger.setLevel(logging.INFO)
-handler = logging.StreamHandler()
-formatter = logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s")
-handler.setFormatter(formatter)
-logger.addHandler(handler)
+if not logger.handlers:  # Prevent duplicate handlers
+    logger.setLevel(logging.INFO)
+    handler = logging.StreamHandler()
+    formatter = logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s")
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
 
 
 class CommentAgent(LlmAgent):
@@ -29,15 +30,15 @@ class CommentAgent(LlmAgent):
 
             logger.info("Generating comments for post.")
 
+            context_block = f"Additional Context:\n{post_context}\n\n" if post_context else ""
+
             prompt = f"""
 You are an AI assistant that reads professional LinkedIn posts and helps users craft thoughtful, concise comments.
 
 Post Content:
 {post_text}
 
-{f"Additional Context:\n{post_context}" if post_context else ""}
-
-Now based on the tone, emotion, and topic of the post, write 3 distinct and meaningful comments that are helpful, relevant, and under 100 words each.
+{context_block}Now based on the tone, emotion, and topic of the post, write 3 distinct and meaningful comments that are helpful, relevant, and under 100 words each.
 
 Format:
 - Comment 1: ...
@@ -65,6 +66,3 @@ Format:
 
 # Export instance
 comment_agent = CommentAgent()
-
-
-

@@ -56,9 +56,5 @@ class RootAgent(BaseAgent):
         return self.tools[0].run(post_data)
 
 
-
-
-
 # Export instance
 root_agent = RootAgent()
-

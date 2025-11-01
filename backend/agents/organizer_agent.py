@@ -2,30 +2,47 @@ from google.adk.agents import BaseAgent
 from typing import ClassVar, Optional
 import os
 import datetime
+import logging
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
+
+# Logger setup
+logger = logging.getLogger("OrganizerAgent")
+if not logger.handlers:
+    logger.setLevel(logging.INFO)
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s"))
+    logger.addHandler(handler)
 
 
 class OrganizerAgent(BaseAgent):
     folder_name: str = "F_LinkedIn_AI_Curation"
     sheet_name: str = "S_LinkedIn_AI_Curation"
-   
 
     drive_service: ClassVar[Optional[object]] = None
     sheets_service: ClassVar[Optional[object]] = None
     spreadsheet_id: ClassVar[Optional[str]] = None
+    _initialized: ClassVar[bool] = False
 
     def __init__(self):
         super().__init__(name="organizer_agent")
+        # Lazy initialization - only initialize once
+        if not OrganizerAgent._initialized:
+            self._initialize_services()
+            OrganizerAgent._initialized = True
+
+    def _initialize_services(self):
+        """Initialize Google API services (called only once)"""
         creds_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
         if not creds_path:
             raise ValueError("Missing GOOGLE_APPLICATION_CREDENTIALS environment variable")
 
+        logger.info("Initializing Google API services")
         creds = Credentials.from_service_account_file(
             creds_path,
             scopes=["https://www.googleapis.com/auth/drive", "https://www.googleapis.com/auth/spreadsheets"]
-    )
-        
+        )
+
         OrganizerAgent.drive_service = build("drive", "v3", credentials=creds)
         OrganizerAgent.sheets_service = build("sheets", "v4", credentials=creds)
 
@@ -33,6 +50,7 @@ class OrganizerAgent(BaseAgent):
         OrganizerAgent.spreadsheet_id = self._get_or_create_sheet(self.sheet_name, folder_id)
 
         self._ensure_headers()
+        logger.info("Google API services initialized successfully")
 
     def _get_or_create_folder(self, folder_name):
         response = self.drive_service.files().list(
@@ -63,7 +81,7 @@ class OrganizerAgent(BaseAgent):
             current_parents = file.get("parents", [])
 
             if not current_parents:
-                print(f"⚠️ WARNING: Sheet '{sheet_name}' exists but is orphaned (no parents). Cannot move it to folder.")
+                logger.warning(f"Sheet '{sheet_name}' exists but is orphaned (no parents). Cannot move it to folder.")
                 return file_id
 
             if folder_id not in current_parents:
@@ -116,15 +134,10 @@ class OrganizerAgent(BaseAgent):
         curated = input_data["curated"]
         summary = input_data["summary"]
         tags = input_data["tags"]
-         # 🐞 DEBUG: Print engagement fields
-        print("✅ Curated data received in OrganizerAgent:")
-        print("Author:", curated.get("author"))
-        print("Likes:", curated.get("likes"))
-        print("Comments:", curated.get("comments"))
-        print("Reposts:", curated.get("reposts"))
-        print("Followers:", curated.get("followers"))
-        print("URL:", curated.get("url"))
-        print("Newsletter:", curated.get("newsletter"))
+
+        logger.debug("Curated data received - Author: %s, Likes: %s, Comments: %s, Reposts: %s",
+                    curated.get("author"), curated.get("likes"),
+                    curated.get("comments"), curated.get("reposts"))
         timestamp = curated.get("timestamp") or datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         row = [[

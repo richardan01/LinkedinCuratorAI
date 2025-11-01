@@ -191,5 +191,28 @@ function scanAndInject() {
   });
 }
 
-// Run every 1.5 seconds to catch new posts
-setInterval(scanAndInject, 1500);
+// Initial scan
+scanAndInject();
+
+// Use MutationObserver for better performance instead of polling
+const observer = new MutationObserver((mutations) => {
+  let shouldScan = false;
+
+  for (const mutation of mutations) {
+    if (mutation.addedNodes.length > 0) {
+      shouldScan = true;
+      break;
+    }
+  }
+
+  if (shouldScan) {
+    scanAndInject();
+  }
+});
+
+// Observe the LinkedIn feed container
+const feedContainer = document.querySelector('main') || document.body;
+observer.observe(feedContainer, {
+  childList: true,
+  subtree: true
+});

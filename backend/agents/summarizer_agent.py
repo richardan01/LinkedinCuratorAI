@@ -6,10 +6,11 @@ from backend.gemini_config import model  # Your Gemini model instance
 
 # Logger setup
 logger = logging.getLogger("SummarizerAgent")
-logger.setLevel(logging.INFO)
-handler = logging.StreamHandler()
-handler.setFormatter(logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s"))
-logger.addHandler(handler)
+if not logger.handlers:  # Prevent duplicate handlers
+    logger.setLevel(logging.INFO)
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("[%(levelname)s] %(asctime)s - %(message)s"))
+    logger.addHandler(handler)
 
 
 class SummarizePostTool(BaseTool):
@@ -57,4 +58,3 @@ class SummarizerAgent(LlmAgent):
 
 # Export instance
 summarizer_agent = SummarizerAgent()
-
