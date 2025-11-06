@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to LinkedIn Curator AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .step {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .step-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .step-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .step-content code {
+            background: #f5f5f5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #0077b5;
+        }
+
+        .features {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .features h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feature h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .feature p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0077b5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #006399;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 119, 181, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0077b5;
+            border: 2px solid #0077b5;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f8ff;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .info-box h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #856404;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #0077b5;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Welcome to LinkedIn Curator AI!</h1>
+            <p>Your AI-powered assistant for LinkedIn content curation</p>
+        </div>
+
+        <div class="content">
+            <div class="features">
+                <h3>What You Can Do</h3>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <div class="feature-icon">🔖</div>
+                        <h4>Save Posts</h4>
+                        <p>One-click saving with automatic metadata extraction</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📝</div>
+                        <h4>AI Summaries</h4>
+                        <p>Get concise summaries powered by Google Gemini</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">#️⃣</div>
+                        <h4>Smart Tags</h4>
+                        <p>Automatic hashtag generation for easy categorization</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💬</div>
+                        <h4>Comment Suggestions</h4>
+                        <p>AI-generated thoughtful comments for engagement</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📊</div>
+                        <h4>Google Sheets</h4>
+                        <p>Automatic logging to organized spreadsheets</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚙️</div>
+                        <h4>Customizable</h4>
+                        <p>Configure settings to match your workflow</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Quick Start Guide</h2>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Configure Your Settings (Optional)</h3>
+                    <p>
+                        The extension works out of the box with default settings! However, you can customize:
+                        <br>• Your own backend URL
+                        <br>• Custom API keys for more control
+                        <br>• Notification preferences
+                        <br><br>
+                        Click "Open Settings" below to configure.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Visit LinkedIn Feed</h3>
+                    <p>
+                        Navigate to <code>linkedin.com/feed</code> and you'll see two new buttons on every post:
+                        <br>• <strong>🔖 Save Post</strong> - Saves and processes the post with AI
+                        <br>• <strong>💬 Post Comment</strong> - Generates AI comment suggestions
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Start Curating!</h3>
+                    <p>
+                        Click <strong>🔖 Save Post</strong> to save any interesting post. The AI will:
+                        <br>• Extract post metadata (likes, comments, author, etc.)
+                        <br>• Generate a summary
+                        <br>• Create relevant hashtags
+                        <br>• Suggest engagement comments
+                        <br>• Log everything to your Google Sheet
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Use AI Comments</h3>
+                    <p>
+                        Click <strong>💬 Post Comment</strong> on any post, then click the extension icon in your toolbar.
+                        You'll see 3 AI-generated comment suggestions. Select one and click "Post This" to automatically
+                        insert it into the comment box!
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>📋 Google Sheets Integration</h4>
+                <p>
+                    All saved posts are automatically logged to a Google Sheet in your account.
+                    The sheet is automatically created and organized with columns for timestamp, author, summary, tags,
+                    engagement metrics, and more. No manual setup required!
+                </p>
+            </div>
+
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openSettings()">Open Settings</button>
+                <a href="https://linkedin.com/feed" class="btn btn-secondary" target="_blank">Go to LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                Need help? Check the <a href="https://github.com/AJ141181/LinkedIn-AI-Assistant" target="_blank">GitHub Repository</a>
+                <br>
+                Powered by Google Gemini AI • Built with ❤️ for LinkedIn power users
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openSettings() {
+            chrome.runtime.openOptionsPage();
+        }
+
+        // Auto-close after 30 seconds if user doesn't interact
+        let timeout = setTimeout(() => {
+            window.close();
+        }, 30000);
+
+        // Clear timeout if user interacts
+        document.addEventListener('click', () => {
+            clearTimeout(timeout);
+        });
+    </script>
+</body>
+</html>
