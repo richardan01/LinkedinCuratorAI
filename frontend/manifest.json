@@ -1,15 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "LinkedIn Post Saver & Commenter",
-  "version": "1.2",
-  "description": "Extract, summarize, and comment intelligently on LinkedIn posts using AI.",
+  "name": "LinkedIn Curator AI",
+  "version": "2.0",
+  "description": "AI-powered LinkedIn content curator. Save posts, generate summaries, tags, and smart comments with Google Gemini AI.",
   "permissions": [
     "storage",
     "activeTab",
-    "scripting"
+    "scripting",
+    "notifications",
+    "alarms"
   ],
   "host_permissions": [
-    "https://www.linkedin.com/*"
+    "https://www.linkedin.com/*",
+    "https://*.run.app/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -23,8 +26,9 @@
   ],
   "action": {
     "default_popup": "popup-comment.html",
-    "default_title": "Post Comment"
+    "default_title": "LinkedIn Curator AI"
   },
+  "options_page": "options.html",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Curator AI - Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #0077b5;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="url"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0077b5;
+            box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.1);
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #777;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .help-text a {
+            color: #0077b5;
+            text-decoration: none;
+        }
+
+        .help-text a:hover {
+            text-decoration: underline;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .status-indicator.checking {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-indicator.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-indicator.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-indicator .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid currentColor;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #0077b5;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: #006399;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 119, 181, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-test {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background: #218838;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #0077b5;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .info-box h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+            font-size: 12px;
+            user-select: none;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .success-message,
+        .error-message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success-message.show,
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ LinkedIn Curator AI Settings</h1>
+            <p>Configure your API keys and backend connection</p>
+        </div>
+
+        <div class="content">
+            <div id="successMessage" class="success-message"></div>
+            <div id="errorMessage" class="error-message"></div>
+
+            <div id="connectionStatus" class="status-indicator checking" style="display: none;">
+                <div class="spinner"></div>
+                <span>Checking connection...</span>
+            </div>
+
+            <!-- Backend Configuration -->
+            <div class="section">
+                <div class="section-title">Backend Configuration</div>
+
+                <div class="form-group">
+                    <label for="backendUrl">Backend URL</label>
+                    <input
+                        type="url"
+                        id="backendUrl"
+                        placeholder="https://your-backend-url.run.app"
+                        value="https://linkedin-curator-198258385336.us-central1.run.app"
+                    >
+                    <div class="help-text">
+                        The URL of your deployed backend service. Leave default if using the hosted version.
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Keys -->
+            <div class="section">
+                <div class="section-title">API Keys (Optional)</div>
+
+                <div class="form-group">
+                    <label for="geminiApiKey">Google Gemini API Key</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="geminiApiKey"
+                            placeholder="Enter your Gemini API key (optional)"
+                        >
+                        <span class="toggle-password" onclick="togglePassword('geminiApiKey')">Show</span>
+                    </div>
+                    <div class="help-text">
+                        Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a>.
+                        If not provided, the backend's default key will be used.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sheetsEmail">Google Sheets Email (Service Account)</label>
+                    <input
+                        type="text"
+                        id="sheetsEmail"
+                        placeholder="your-service-account@project.iam.gserviceaccount.com"
+                    >
+                    <div class="help-text">
+                        Share your Google Sheet with this email address to enable data logging.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Settings -->
+            <div class="section">
+                <div class="section-title">Advanced Settings</div>
+
+                <div class="form-group">
+                    <label for="autoSave">
+                        <input type="checkbox" id="autoSave"> Enable auto-save for liked posts
+                    </label>
+                    <div class="help-text">
+                        Automatically save posts you like on LinkedIn
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notifications">
+                        <input type="checkbox" id="notifications" checked> Show notifications
+                    </label>
+                    <div class="help-text">
+                        Display notifications when posts are saved or actions complete
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="btn-test" id="testConnection">Test Connection</button>
+                <button class="btn-primary" id="saveSettings">Save Settings</button>
+                <button class="btn-secondary" id="resetSettings">Reset to Default</button>
+            </div>
+
+            <!-- Help Information -->
+            <div class="info-box">
+                <h3>📖 Quick Setup Guide</h3>
+                <ul>
+                    <li>The backend URL is pre-configured with the hosted service</li>
+                    <li>For custom deployment, update the Backend URL with your own Cloud Run service</li>
+                    <li>API keys are optional - the backend has default keys configured</li>
+                    <li>To enable Google Sheets logging, share your sheet with the service account email</li>
+                    <li>Click "Test Connection" to verify your backend is accessible</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

@@ -1,4 +1,21 @@
-console.log("👀 content.js running...");
+console.log("👀 LinkedIn Curator AI content.js running...");
+
+// Default configuration
+const DEFAULT_CONFIG = {
+  backendUrl: 'https://linkedin-curator-198258385336.us-central1.run.app',
+  notifications: true
+};
+
+// Get settings from storage
+async function getSettings() {
+  try {
+    const result = await chrome.storage.sync.get(DEFAULT_CONFIG);
+    return result;
+  } catch (error) {
+    console.error('Error loading settings:', error);
+    return DEFAULT_CONFIG;
+  }
+}
 
 function extractPostData(postElement) {
   const text = postElement.innerText || "";
@@ -131,27 +148,61 @@ function injectButtons(postElement) {
   const saveBtn = document.createElement("button");
   saveBtn.innerText = "🔖 Save Post";
   saveBtn.style.cursor = "pointer";
-  saveBtn.onclick = () => {
+  saveBtn.onclick = async () => {
     const postData = extractPostData(postElement);
     console.log("📤 Sending post data:", postData);
-    feedbackMsg.textContent = "💾 Saving post…";
-    feedbackMsg.style.color = "blue";
 
-    fetch("https://linkedin-curator-198258385336.us-central1.run.app/save-post"
-, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(postData)
-    })
-      .then(res => res.json())
-      .then(data => {
-        console.log("✅ Post saved:", data);
-        showFeedback(feedbackMsg, "✅ Post saved!");
-      })
-      .catch(err => {
-        console.error("❌ Save error:", err);
-        showFeedback(feedbackMsg, "❌ Save failed", true);
+    // Disable button during save
+    saveBtn.disabled = true;
+    feedbackMsg.textContent = "💾 Saving post…";
+    feedbackMsg.style.color = "#0077b5";
+
+    try {
+      const settings = await getSettings();
+      const backendUrl = settings.backendUrl || DEFAULT_CONFIG.backendUrl;
+
+      const response = await fetch(`${backendUrl}/save-post`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(settings.geminiApiKey && { "X-Gemini-API-Key": settings.geminiApiKey })
+        },
+        body: JSON.stringify(postData)
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      console.log("✅ Post saved:", data);
+      showFeedback(feedbackMsg, "✅ Post saved successfully!");
+
+      // Show browser notification if enabled
+      if (settings.notifications) {
+        chrome.runtime.sendMessage({
+          action: "show_notification",
+          title: "Post Saved",
+          message: `Post by ${postData.author} has been saved and processed!`
+        });
+      }
+
+    } catch (err) {
+      console.error("❌ Save error:", err);
+      showFeedback(feedbackMsg, `❌ Failed: ${err.message}`, true);
+
+      // Show error notification
+      chrome.runtime.sendMessage({
+        action: "show_notification",
+        title: "Save Failed",
+        message: "Could not save post. Check your backend connection in settings."
+      });
+    } finally {
+      // Re-enable button after delay
+      setTimeout(() => {
+        saveBtn.disabled = false;
+      }, 2000);
+    }
   };
 
   // 💬 Post Comment Button
